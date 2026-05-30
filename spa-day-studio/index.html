@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spa Day Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">Spa Day Studio</div>
+        <button id="backButton" class="back-button" type="button" hidden>Back</button>
+        <div id="screenLabel" class="pill">Choose a Spa Stop</div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <span class="eyebrow">Dress up game</span>
+          <h1 id="sidebarTitle">Pick a spa activity and start pampering.</h1>
+          <p id="sidebarCopy">
+            First version: the nail station. Choose a polish color, add glitter or a design, then brush the polish right onto each nail.
+          </p>
+
+          <section id="nailToolPanel" class="tool-panel">
+            <div class="tool-group">
+              <h2>Polish Colors</h2>
+              <div id="colorOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Glitter</h2>
+              <div id="glitterOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Design</h2>
+              <div id="designOptions" class="option-grid"></div>
+            </div>
+
+            <div class="status-card">
+              <h3>Nail Artist Notes</h3>
+              <p id="polishStatus"></p>
+            </div>
+
+            <div class="action-row">
+              <button id="fillButton" class="action-button" type="button">Quick Coat</button>
+              <button id="resetButton" class="action-button alt" type="button">Clean Nails</button>
+            </div>
+          </section>
+
+          <section id="hairToolPanel" class="tool-panel" hidden>
+            <div class="tool-group">
+              <h2>Hair Tools</h2>
+              <div id="hairToolOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Dye Colors</h2>
+              <div id="hairColorOptions" class="option-grid"></div>
+            </div>
+
+            <div class="status-card">
+              <h3>Stylist Notes</h3>
+              <p id="hairStatus"></p>
+            </div>
+
+            <div class="action-row">
+              <button id="resetHairButton" class="action-button" type="button">Reset Hair</button>
+            </div>
+          </section>
+
+          <section id="fashionToolPanel" class="tool-panel" hidden>
+            <div class="tool-group">
+              <h2>Shoes</h2>
+              <div id="fashionShoesOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Dresses</h2>
+              <div id="fashionDressOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Pants</h2>
+              <div id="fashionPantsOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Shirts</h2>
+              <div id="fashionShirtOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Sweaters</h2>
+              <div id="fashionSweaterOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Bags</h2>
+              <div id="fashionBagOptions" class="option-grid"></div>
+            </div>
+
+            <div class="status-card">
+              <h3>Styling Notes</h3>
+              <p id="fashionStatus"></p>
+            </div>
+
+            <div class="action-row">
+              <button id="resetFashionButton" class="action-button" type="button">Reset Outfit</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="stage">
+          <div id="activityMenu" class="activity-menu">
+            <div class="activity-intro">
+              <h2>Welcome to the spa.</h2>
+              <p>
+                Choose what to do first. Nails, hair, and fashion are all playable now.
+              </p>
+            </div>
+
+            <div class="activity-grid">
+              <button id="startNails" class="activity-card" type="button">
+                <div class="emoji-bubble">💅</div>
+                <h3>Nails</h3>
+                <p>Paint each fingernail with your own color, glitter, and design choices.</p>
+              </button>
+
+              <button id="startHair" class="activity-card" type="button">
+                <div class="emoji-bubble">💇</div>
+                <h3>Hair</h3>
+                <p>Cut, dye, and decorate the doll’s hair with sparkly unicorn clips.</p>
+              </button>
+
+              <button id="startFashion" class="activity-card" type="button">
+                <div class="emoji-bubble">👜</div>
+                <h3>Fashion</h3>
+                <p>Dress the whole doll with shoes, dresses, pants, shirts, sweaters, and bags.</p>
+              </button>
+            </div>
+          </div>
+
+          <div id="nailStudio" class="nail-studio" hidden>
+            <div class="nail-header">
+              <h2>Nail Studio</h2>
+              <p>Press or drag across a nail to paint it. Change tools any time to mix colors, glitter, and little designs.</p>
+            </div>
+
+            <div class="nail-scene">
+              <div id="nailBoard" class="nail-board"></div>
+              <div class="spa-shelf" aria-hidden="true">
+                <div class="bottle"></div>
+                <div class="jar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hairStudio" class="hair-studio" hidden>
+            <div class="nail-header">
+              <h2>Hair Salon</h2>
+              <p>Pick a tool, then click different parts of the doll’s hair to snip, dye, or add unicorn clips.</p>
+            </div>
+
+            <div class="hair-scene">
+              <div class="doll-stage">
+                <div class="mirror"></div>
+                <div class="doll">
+                  <div class="hair-shell">
+                    <div id="hairSections" class="hair-sections"></div>
+                  </div>
+                  <div class="head">
+                    <div class="face">
+                      <div class="eyes"></div>
+                      <div class="mouth"></div>
+                    </div>
+                  </div>
+                  <div class="body"></div>
+                </div>
+              </div>
+
+              <div class="stylist-tray" aria-hidden="true">
+                <div class="tool-figure scissor-figure"></div>
+                <div class="tool-figure dye-figure"></div>
+                <div class="tool-figure clip-figure"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fashionStudio" class="fashion-studio" hidden>
+            <div class="nail-header">
+              <h2>Fashion Closet</h2>
+              <p>Mix and match clothes for the doll. Pick any category from the sidebar to build a full outfit.</p>
+            </div>
+
+            <div class="fashion-scene">
+              <div class="closet-stage">
+                <div class="closet-wall"></div>
+                <div class="closet-rail left"></div>
+                <div class="closet-rail right"></div>
+                <div class="closet-hangers left"></div>
+                <div class="closet-hangers right"></div>
+                <div class="closet-bench"></div>
+                <div class="fashion-doll">
+                  <div class="fashion-head">
+                    <div class="fashion-face">
+                      <div class="fashion-eyes"></div>
+                      <div class="fashion-mouth"></div>
+                    </div>
+                  </div>
+                  <div class="fashion-neck"></div>
+                  <div class="fashion-torso"></div>
+                  <div class="fashion-arms"></div>
+                  <div class="fashion-legs"></div>
+
+                  <div id="fashionDressLayer" class="fashion-layer fashion-dress hidden"></div>
+                  <div id="fashionShirtLayer" class="fashion-layer fashion-shirt hidden"></div>
+                  <div id="fashionSweaterLayer" class="fashion-layer fashion-sweater hidden"></div>
+                  <div id="fashionPantsLayer" class="fashion-layer fashion-pants hidden"></div>
+                  <div id="fashionShoesLayer" class="fashion-layer fashion-shoes hidden"></div>
+                  <div id="fashionBagLayer" class="fashion-layer fashion-bag hidden"></div>
+                </div>
+              </div>
+
+              <div class="closet-shelf" aria-hidden="true">
+                <div class="closet-card shoe-card"></div>
+                <div class="closet-card dress-card"></div>
+                <div class="closet-card bag-card"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
