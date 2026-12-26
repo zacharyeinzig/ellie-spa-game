@@ -113,15 +113,33 @@
               <button id="resetFashionButton" class="action-button" type="button">Reset Outfit</button>
             </div>
           </section>
+
+          <section id="makeupToolPanel" class="tool-panel" hidden>
+            <div class="tool-group">
+              <h2>Makeup Tools</h2>
+              <div id="makeupToolOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Colors</h2>
+              <div id="makeupColorOptions" class="option-grid"></div>
+            </div>
+
+            <div class="tool-group">
+              <h2>Sparkle Layer</h2>
+              <div id="makeupSparkleOptions" class="option-grid"></div>
+            </div>
+
+            <div class="action-row">
+              <button id="resetMakeupButton" class="action-button" type="button">Clean Face</button>
+            </div>
+          </section>
         </aside>
 
         <section class="stage">
           <div id="activityMenu" class="activity-menu">
             <div class="activity-intro">
               <h2>Welcome to the spa.</h2>
-              <p>
-                Choose what to do first. Nails, hair, and fashion are all playable now.
-              </p>
             </div>
 
             <div class="activity-grid">
@@ -141,6 +159,12 @@
                 <div class="emoji-bubble">👜</div>
                 <h3>Fashion</h3>
                 <p>Dress the whole doll with shoes, dresses, pants, shirts, sweaters, and bags.</p>
+              </button>
+
+              <button id="startMakeup" class="activity-card" type="button">
+                <div class="emoji-bubble">💄</div>
+                <h3>Makeup</h3>
+                <p>Mix makeup colors and add a layer of sparkles.</p>
               </button>
             </div>
           </div>
@@ -211,10 +235,45 @@
               </div>
             </div>
           </div>
+
+          <div id="makeupStudio" class="makeup-studio" hidden>
+            <div class="makeup-face" role="group" aria-label="Makeup model">
+              <span class="makeup-nose" aria-hidden="true"></span>
+              <button class="makeup-target makeup-eye left" type="button" data-area="eye" aria-label="Left eye">
+                <span class="makeup-eye-features" aria-hidden="true">
+                  <span class="makeup-brow"></span>
+                  <span class="makeup-layer eyeshadow" data-product="eyeshadow"></span>
+                  <canvas class="makeup-eye-white" width="320" height="250"></canvas>
+                  <span class="makeup-layer mascara" data-product="mascara"></span>
+                  <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                </span>
+              </button>
+              <button class="makeup-target makeup-eye right" type="button" data-area="eye" aria-label="Right eye">
+                <span class="makeup-eye-features" aria-hidden="true">
+                  <span class="makeup-brow"></span>
+                  <span class="makeup-layer eyeshadow" data-product="eyeshadow"></span>
+                  <canvas class="makeup-eye-white" width="320" height="250"></canvas>
+                  <span class="makeup-layer mascara" data-product="mascara"></span>
+                  <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                </span>
+              </button>
+              <button class="makeup-target makeup-cheek left" type="button" data-area="cheek" aria-label="Left cheek">
+                <span class="makeup-layer blush" data-product="blush" aria-hidden="true"></span>
+              </button>
+              <button class="makeup-target makeup-cheek right" type="button" data-area="cheek" aria-label="Right cheek">
+                <span class="makeup-layer blush" data-product="blush" aria-hidden="true"></span>
+              </button>
+              <button class="makeup-target makeup-mouth" type="button" data-area="lips" aria-label="Lips">
+                <span class="makeup-layer lipstick" data-product="lipstick" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p id="makeupStatus" role="status"></p>
+          </div>
         </section>
       </main>
     </div>
 
+    <script src="./src/makeup.js"></script>
     <script src="./src/app.js"></script>
   </body>
 </html>
