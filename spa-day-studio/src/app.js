@@ -632,16 +632,19 @@ function syncSidebar() {
   const nailPanel = document.getElementById('nailToolPanel');
   const hairPanel = document.getElementById('hairToolPanel');
   const fashionPanel = document.getElementById('fashionToolPanel');
+  const makeupPanel = document.getElementById('makeupToolPanel');
   const title = document.getElementById('sidebarTitle');
   const copy = document.getElementById('sidebarCopy');
 
   const isNails = state.currentActivity === 'nails';
   const isHair = state.currentActivity === 'hair';
   const isFashion = state.currentActivity === 'fashion';
+  const isMakeup = state.currentActivity === 'makeup';
 
   nailPanel.hidden = !isNails;
   hairPanel.hidden = !isHair;
   fashionPanel.hidden = !isFashion;
+  makeupPanel.hidden = !isMakeup;
 
   if (isNails) {
     title.textContent = 'Create a polished manicure.';
@@ -652,9 +655,12 @@ function syncSidebar() {
   } else if (isFashion) {
     title.textContent = 'Build a full fashion look.';
     copy.textContent = 'Choose shoes, dresses, pants, shirts, sweaters, and bags to style the whole outfit.';
+  } else if (isMakeup) {
+    title.textContent = 'Makeup Studio';
+    copy.textContent = 'Pick a tool and a color, then drag across the face. Brush sparkles on top to add shine.';
   } else {
     title.textContent = 'Pick a spa activity and start pampering.';
-    copy.textContent = 'Start with nails, hair, or fashion to style the doll from head to toe.';
+    copy.textContent = 'Style the doll with nails, hair, fashion, or makeup.';
   }
 }
 
@@ -664,14 +670,17 @@ function openActivity(activityId) {
   document.getElementById('nailStudio').hidden = activityId !== 'nails';
   document.getElementById('hairStudio').hidden = activityId !== 'hair';
   document.getElementById('fashionStudio').hidden = activityId !== 'fashion';
+  document.getElementById('makeupStudio').hidden = activityId !== 'makeup';
   document.getElementById('backButton').hidden = false;
-  document.getElementById('screenLabel').textContent = activityId === 'hair' ? 'Hair Salon' : activityId === 'fashion' ? 'Fashion Closet' : 'Nail Studio';
+  document.getElementById('screenLabel').textContent = {
+    nails: 'Nail Studio', hair: 'Hair Salon', fashion: 'Fashion Closet', makeup: 'Makeup Studio'
+  }[activityId];
   syncSidebar();
   if (activityId === 'hair') {
     renderHairStatus();
   } else if (activityId === 'fashion') {
     renderFashionStatus();
-  } else {
+  } else if (activityId === 'nails') {
     renderStatus();
   }
 }
@@ -682,6 +691,7 @@ function goBack() {
   document.getElementById('nailStudio').hidden = true;
   document.getElementById('hairStudio').hidden = true;
   document.getElementById('fashionStudio').hidden = true;
+  document.getElementById('makeupStudio').hidden = true;
   document.getElementById('backButton').hidden = true;
   document.getElementById('screenLabel').textContent = 'Choose a Spa Stop';
   syncSidebar();
@@ -712,6 +722,7 @@ function boot() {
   document.getElementById('startNails').addEventListener('click', () => openActivity('nails'));
   document.getElementById('startHair').addEventListener('click', () => openActivity('hair'));
   document.getElementById('startFashion').addEventListener('click', () => openActivity('fashion'));
+  document.getElementById('startMakeup').addEventListener('click', () => openActivity('makeup'));
   document.getElementById('backButton').addEventListener('click', goBack);
   document.getElementById('resetButton').addEventListener('click', resetNails);
   document.getElementById('fillButton').addEventListener('click', fillAllNails);
@@ -722,6 +733,7 @@ function boot() {
   renderHairControls();
   renderFashionControls();
   renderFashionDoll();
+  setupMakeup();
   syncSidebar();
   renderStatus();
   renderHairStatus();
