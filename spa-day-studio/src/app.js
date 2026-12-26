@@ -42,6 +42,7 @@ const HAIR_COLORS = [
   { id: 'espresso', name: 'Espresso', hex: '#53342b' },
   { id: 'blonde', name: 'Honey Blonde', hex: '#d7ab5e' },
   { id: 'pink', name: 'Pink Pop', hex: '#ef73b3' },
+  { id: 'berry-plum', name: 'Berry Plum', hex: '#9e3878' },
   { id: 'teal', name: 'Aqua Glow', hex: '#4cc9c0' }
 ];
 
