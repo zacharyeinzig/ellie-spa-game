@@ -48,6 +48,7 @@ const HAIR_COLORS = [
 
 const FASHION_OPTIONS = {
   shoes: [
+    { id: 'slippers', name: 'Spa Slippers', color: '#efb3d6' },
     { id: 'none', name: 'Barefoot' },
     { id: 'sneakers', name: 'Sneakers', color: '#ffffff', accent: '#ff6fae' },
     { id: 'heels', name: 'Party Heels', color: '#ff5d97', accent: '#ffd2e4' },
@@ -87,14 +88,41 @@ const FASHION_OPTIONS = {
   ]
 };
 
+const HAIR_LOCKS = {
+  outer: {
+    path: (tip) => `M69 63C44 72 39 104 40 132 42 164 17 ${tip - 34} 40 ${tip - 7}
+      Q49 ${tip + 2} 61 ${tip}C72 ${tip - 27} 57 168 71 130 77 108 90 78 69 63Z`,
+    shine: (tip) => `M56 92C43 120 51 152 42 ${tip - 17}`,
+    clipX: 50, clipTop: 121, min: 170, step: 22
+  },
+  inner: {
+    path: (tip) => `M103 50C66 52 51 80 54 115 57 151 45 ${tip - 28} 57 ${tip - 6}
+      Q68 ${tip + 6} 83 ${tip - 1}C89 ${tip - 24} 70 156 85 119 97 95 120 75 103 50Z`,
+    shine: (tip) => `M81 68C55 95 71 131 62 ${tip - 22}`,
+    clipX: 69, clipTop: 103, min: 153, step: 21
+  },
+  sweep: {
+    path: (tip) => `M149 30C123 16 90 27 70 45 49 64 42 91 51 ${tip - 9}
+      Q56 ${tip + 1} 65 ${tip}C85 ${tip - 23} 111 ${tip - 24} 133 ${tip - 51} 143 68 156 45 149 30Z`,
+    shine: (tip) => `M59 ${tip - 26}Q79 55 124 43M78 ${tip - 24}Q111 ${tip - 30} 132 57`,
+    clipX: 92, clipTop: 47, min: 91, step: 8
+  },
+  center: {
+    path: (tip) => `M111 30C142 10 177 12 205 28 224 40 233 61 231 80 209 ${tip} 185 ${tip - 3} 165 ${tip - 20}
+      Q149 ${tip - 33} 143 ${tip - 50} 133 72 109 72 101 64 97 53 103 39 111 30Z`,
+    shine: (tip) => `M126 34Q174 19 205 47M152 48Q180 ${tip - 21} 210 ${tip - 22}`,
+    clipX: 169, clipTop: 40, min: 85, step: 8
+  }
+};
+
 const BASE_HAIR_SECTIONS = [
-  { id: 'left-1', className: 'left-1', width: 52, length: 190, color: '#6d4337', clips: [] },
-  { id: 'left-2', className: 'left-2', width: 58, length: 224, color: '#73473a', clips: [] },
-  { id: 'left-3', className: 'left-3', width: 60, length: 242, color: '#7b4b3a', clips: [] },
-  { id: 'center', className: 'center', width: 64, length: 236, color: '#7f4f3d', clips: [] },
-  { id: 'right-1', className: 'right-1', width: 60, length: 242, color: '#7b4b3a', clips: [] },
-  { id: 'right-2', className: 'right-2', width: 58, length: 224, color: '#73473a', clips: [] },
-  { id: 'right-3', className: 'right-3', width: 52, length: 190, color: '#6d4337', clips: [] }
+  { id: 'left-1', lock: 'outer', length: 238, color: '#75494a', clips: [] },
+  { id: 'left-2', lock: 'inner', length: 248, color: '#89554b', clips: [] },
+  { id: 'right-3', lock: 'outer', mirrored: true, length: 238, color: '#75494a', clips: [] },
+  { id: 'right-2', lock: 'inner', mirrored: true, length: 248, color: '#89554b', clips: [] },
+  { id: 'left-3', lock: 'sweep', length: 128, color: '#925b4d', clips: [] },
+  { id: 'right-1', lock: 'sweep', mirrored: true, length: 126, color: '#8d554b', clips: [] },
+  { id: 'center', lock: 'center', length: 114, color: '#a16755', clips: [] }
 ];
 
 function cloneHairSections() {
@@ -113,10 +141,10 @@ const state = {
   selectedHairColor: HAIR_COLORS[0],
   hairSections: cloneHairSections(),
   fashion: {
-    shoes: 'none',
+    shoes: 'slippers',
     dresses: 'none',
-    pants: 'jeans',
-    shirts: 'tee',
+    pants: 'none',
+    shirts: 'none',
     sweaters: 'none',
     bags: 'none'
   }
@@ -520,7 +548,11 @@ function renderFashionDoll() {
   styleLayer(document.getElementById('fashionShirtLayer'), shirt);
   styleLayer(document.getElementById('fashionSweaterLayer'), sweater, '★');
   styleLayer(document.getElementById('fashionPantsLayer'), pants);
-  styleLayer(document.getElementById('fashionShoesLayer'), shoes);
+  const doll = document.getElementById('fashionDoll');
+  doll.classList.toggle('has-outfit', [dress, shirt, sweater].some((item) => item.id !== 'none'));
+  doll.classList.toggle('has-bottom', dress.id !== 'none' || pants.id !== 'none');
+  doll.classList.toggle('has-slippers', shoes.id === 'slippers');
+  styleLayer(document.getElementById('fashionShoesLayer'), shoes.id === 'slippers' ? optionById('shoes', 'none') : shoes);
   styleLayer(document.getElementById('fashionBagLayer'), bag, bag.id === 'sparkle' ? '✦' : '');
 }
 
@@ -541,10 +573,10 @@ function renderFashionStatus() {
 
 function resetFashion() {
   state.fashion = {
-    shoes: 'none',
+    shoes: 'slippers',
     dresses: 'none',
-    pants: 'jeans',
-    shirts: 'tee',
+    pants: 'none',
+    shirts: 'none',
     sweaters: 'none',
     bags: 'none'
   };
@@ -554,35 +586,54 @@ function resetFashion() {
 }
 
 function createHairSection(section) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = `hair-section ${section.className}`;
-  button.style.setProperty('--width', `${section.width}px`);
-  button.style.setProperty('--length', `${section.length}px`);
-  button.style.setProperty('--hair-color', section.color);
-  button.style.setProperty('--hair-top', rgba(section.color, 0.78));
-  button.setAttribute('aria-label', `${section.id} hair section`);
-  button.addEventListener('click', () => applyHairTool(section.id));
+  const lock = HAIR_LOCKS[section.lock];
+  const strand = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  const gradientId = `hair-lock-${section.id}`;
+  strand.classList.add('hair-section');
+  strand.setAttribute('role', 'button');
+  strand.setAttribute('tabindex', '0');
+  strand.setAttribute('aria-label', `${section.id} hair section`);
+  strand.style.setProperty('--hair-color', section.color);
+  if (section.mirrored) strand.setAttribute('transform', 'translate(320 0) scale(-1 1)');
 
-  section.clips.forEach((clip, index) => {
-    const clipNode = document.createElement('span');
-    clipNode.className = 'hair-clip';
-    clipNode.textContent = '🦄';
-    clipNode.style.left = `${clip.x}%`;
-    clipNode.style.top = `${clip.y}%`;
-    clipNode.style.background = clip.color;
-    clipNode.style.transform = `translateX(-50%) rotate(${index % 2 === 0 ? -10 : 10}deg)`;
-    button.appendChild(clipNode);
+  const clips = section.clips.map((clip) => {
+    const x = lock.clipX + (clip.x - 50) * 0.45;
+    const y = lock.clipTop + (section.length - lock.clipTop - 15) * clip.y / 100;
+    const glyph = section.mirrored ? 'scale(-1 1)' : '';
+    return `<g class="hair-clip" transform="translate(${x} ${y})">
+      <rect x="-12" y="-9" width="24" height="18" rx="8" fill="${clip.color}" stroke="#fff1fa" stroke-width="1.5"/>
+      <text text-anchor="middle" y="4.5" font-size="12" transform="${glyph}">🦄</text>
+    </g>`;
   });
 
-  return button;
+  strand.innerHTML = `
+    <defs><linearGradient id="${gradientId}" x1=".14" y1="0" x2=".78" y2="1">
+      <stop stop-color="color-mix(in srgb, ${section.color}, #ffddbd 35%)"/>
+      <stop offset=".52" stop-color="${section.color}"/>
+      <stop offset="1" stop-color="color-mix(in srgb, ${section.color}, #39283b 32%)"/>
+    </linearGradient></defs>
+    <path class="hair-lock" d="${lock.path(section.length)}" fill="url(#${gradientId})"/>
+    <path class="hair-shine" d="${lock.shine(section.length)}"/>
+    ${clips.join('')}
+  `;
+  strand.addEventListener('click', () => applyHairTool(section.id));
+  strand.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    applyHairTool(section.id);
+    document.querySelector(`[aria-label="${section.id} hair section"]`).focus();
+  });
+  return strand;
 }
 
 function renderHairSections() {
-  const hairSections = document.getElementById('hairSections');
-  hairSections.innerHTML = '';
+  const back = document.getElementById('hairSections');
+  const bangs = document.getElementById('hairBangs');
+  back.replaceChildren();
+  bangs.replaceChildren();
   state.hairSections.forEach((section) => {
-    hairSections.appendChild(createHairSection(section));
+    const layer = section.lock === 'inner' || section.lock === 'outer' ? back : bangs;
+    layer.append(createHairSection(section));
   });
 }
 
@@ -591,7 +642,8 @@ function applyHairTool(sectionId) {
     if (section.id !== sectionId) return section;
 
     if (state.selectedHairTool.id === 'cut') {
-      return { ...section, length: Math.max(108, section.length - 28) };
+      const { min, step } = HAIR_LOCKS[section.lock];
+      return { ...section, length: Math.max(min, section.length - step) };
     }
 
     if (state.selectedHairTool.id === 'dye') {
