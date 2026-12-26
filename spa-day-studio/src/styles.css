@@ -376,11 +376,42 @@ button {
 
 .makeup-face {
   position: relative;
-  width: min(100%, 430px, 53svh);
-  aspect-ratio: 9 / 10;
-  border-radius: 48% 48% 47% 47% / 40% 40% 56% 56%;
-  background: radial-gradient(ellipse at 50% 32%, #ffe1cb 15%, #fac1a7 67%, #ed9c89);
-  box-shadow: inset 0 -12px 30px #c767652b, 0 16px 38px #9a54602b;
+  width: min(100%, 510px, 59svh);
+  aspect-ratio: 320 / 340;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.character-definitions {
+  position: absolute;
+}
+
+.makeup-character,
+.fashion-character,
+.fashion-hands {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.character-blink,
+.makeup-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .character-blink,
+  .makeup-eye-blink {
+    animation: character-blink 6.8s ease-in-out infinite;
+  }
+}
+
+@keyframes character-blink {
+  0%, 46%, 52%, 100% { transform: scaleY(1); }
+  49% { transform: scaleY(.13); }
 }
 
 .makeup-target {
@@ -400,50 +431,39 @@ button {
 }
 
 .makeup-eye {
-  top: 29%;
-  width: 30%;
-  height: 24%;
+  top: 34%;
+  width: 22%;
+  height: 18%;
 }
 
-.makeup-eye.left { left: 14%; }
-.makeup-eye.right { right: 14%; }
+.makeup-eye.left { left: 23.5%; }
+.makeup-eye.right { right: 23.5%; }
 
-.makeup-eye-features {
+.makeup-eye-features,
+.makeup-eye-blink {
   position: absolute;
   inset: 0;
+}
+
+.makeup-eye-blink {
+  transform-origin: 50% 59%;
 }
 
 .makeup-eye.right .makeup-eye-features {
   transform: scaleX(-1);
 }
 
-.makeup-brow {
-  position: absolute;
-  inset: 8% 7% auto;
-  height: 32%;
-  background: #76463f;
-  clip-path: polygon(0 63%, 16% 31%, 39% 14%, 67% 20%, 88% 37%, 100% 58%, 87% 56%, 63% 43%, 40% 36%, 16% 49%);
-}
-
-.makeup-nose {
-  position: absolute;
-  inset: 49% 44% 34%;
-  border-radius: 35% 35% 47% 47%;
-  background: linear-gradient(145deg, #fff3e121 38%, #c7716545);
-  box-shadow: inset 0 -2px 4px #bb5d602e;
-}
-
 .makeup-cheek {
-  top: 54%;
-  width: 26%;
-  height: 17%;
+  top: 47.3%;
+  width: 18%;
+  height: 11.8%;
 }
 
-.makeup-cheek.left { left: 9%; }
-.makeup-cheek.right { right: 9%; }
+.makeup-cheek.left { left: 21.3%; }
+.makeup-cheek.right { right: 21.3%; }
 
 .makeup-mouth {
-  inset: 69% 32% 14%;
+  inset: 53.8% 40.8% 33.8%;
 }
 
 .makeup-layer,
@@ -583,167 +603,46 @@ button {
 .doll {
   position: absolute;
   left: 50%;
-  bottom: 38px;
-  width: 330px;
-  height: 520px;
-  transform: translateX(-50%);
-}
-
-.head {
-  position: absolute;
-  left: 50%;
-  top: 72px;
-  width: 180px;
-  height: 190px;
-  transform: translateX(-50%);
-  border-radius: 44% 44% 46% 46%;
-  background: linear-gradient(180deg, #ffd9c6, #f7b89c);
-  z-index: 3;
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-}
-
-.eyes {
-  position: absolute;
-  left: 50%;
-  top: 82px;
-  width: 82px;
-  height: 16px;
-  transform: translateX(-50%);
-}
-
-.eyes::before,
-.eyes::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 18px;
-  height: 10px;
-  border-bottom: 3px solid #6e4052;
-  border-radius: 0 0 14px 14px;
-}
-
-.eyes::before {
-  left: 0;
-}
-
-.eyes::after {
-  right: 0;
-}
-
-.mouth {
-  position: absolute;
-  left: 50%;
   bottom: 42px;
-  width: 34px;
-  height: 14px;
+  width: min(85%, 430px);
+  height: auto;
   transform: translateX(-50%);
-  border-bottom: 3px solid #d06d82;
-  border-radius: 0 0 20px 20px;
-}
-
-.body {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 240px;
-  height: 270px;
-  transform: translateX(-50%);
-  border-radius: 120px 120px 30px 30px;
-  background: linear-gradient(180deg, #96dbe3, #61b7d1);
-}
-
-.body::before,
-.body::after {
-  content: '';
-  position: absolute;
-  top: 38px;
-  width: 72px;
-  height: 190px;
-  border-radius: 40px;
-  background: linear-gradient(180deg, #96dbe3, #61b7d1);
-}
-
-.body::before {
-  left: -34px;
-  transform: rotate(18deg);
-}
-
-.body::after {
-  right: -34px;
-  transform: rotate(-18deg);
-}
-
-.hair-shell {
-  position: absolute;
-  left: 50%;
-  top: 18px;
-  width: 290px;
-  height: 350px;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-
-.hair-sections {
-  position: absolute;
-  inset: 0;
+  overflow: visible;
 }
 
 .hair-section {
-  position: absolute;
-  top: 0;
-  width: var(--width, 56px);
-  height: var(--length, 190px);
-  border: 0;
-  padding: 0;
   cursor: pointer;
-  border-radius: 0 0 18px 18px;
-  background: linear-gradient(180deg, var(--hair-top, #5e3b2f), var(--hair-color, #7b4b3a));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  transition: height 0.22s ease, transform 0.18s ease, background 0.18s ease;
+  outline: none;
 }
 
-.hair-section:hover {
-  transform: translateY(-2px);
+.hair-lock {
+  stroke: #513240;
+  stroke-opacity: .35;
+  stroke-width: 1.2;
 }
 
-.hair-section::before {
-  content: '';
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  top: 16px;
-  bottom: 10px;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 24%, rgba(255, 255, 255, 0.08) 70%, transparent);
+.hair-section:is(:hover, :focus-visible) .hair-lock {
+  stroke: #fff1de;
+  stroke-opacity: .88;
+  stroke-width: 2.4;
 }
 
+.hair-shine {
+  fill: none;
+  stroke: #fff1d7;
+  stroke-opacity: .42;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hair-shine,
 .hair-clip {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  font-size: 1.2rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 18px rgba(61, 32, 49, 0.18);
   pointer-events: none;
 }
 
-.hair-section.left-1 { left: 8px; }
-.hair-section.left-2 { left: 46px; }
-.hair-section.left-3 { left: 86px; }
-.hair-section.center { left: 118px; }
-.hair-section.right-1 { right: 86px; }
-.hair-section.right-2 { right: 46px; }
-.hair-section.right-3 { right: 8px; }
-
 .closet-stage {
   position: relative;
-  min-height: 700px;
+  min-height: 620px;
   border-radius: 34px;
   background:
     linear-gradient(180deg, #f6e4d3 0%, #f1ddcb 46%, #e7cfbc 46%, #dfc2aa 100%);
@@ -821,161 +720,24 @@ button {
   opacity: 0.6;
 }
 
-.closet-bench {
-  position: absolute;
-  left: 50%;
-  bottom: 58px;
-  width: 58%;
-  height: 28px;
-  transform: translateX(-50%);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #d8b79d, #b98e6d);
-  box-shadow: 0 14px 24px rgba(101, 67, 44, 0.16);
-}
-
 .fashion-doll {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: 58px;
   width: 330px;
-  height: 620px;
+  height: 520px;
   transform: translateX(-50%);
 }
 
-.fashion-head {
-  position: absolute;
-  left: 50%;
-  top: 30px;
-  width: 170px;
-  height: 182px;
-  transform: translateX(-50%);
-  border-radius: 44% 44% 48% 48%;
-  background: linear-gradient(180deg, #ffd9c6, #f7b89c);
-  z-index: 4;
+.fashion-hands {
+  z-index: 6;
 }
 
-.fashion-face,
-.fashion-face .fashion-eyes,
-.fashion-face .fashion-mouth {
-  position: absolute;
-}
-
-.fashion-face {
-  inset: 0;
-}
-
-.fashion-eyes {
-  left: 50%;
-  top: 78px;
-  width: 82px;
-  height: 14px;
-  transform: translateX(-50%);
-}
-
-.fashion-eyes::before,
-.fashion-eyes::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 18px;
-  height: 10px;
-  border-bottom: 3px solid #6e4052;
-  border-radius: 0 0 14px 14px;
-}
-
-.fashion-eyes::before {
-  left: 0;
-}
-
-.fashion-eyes::after {
-  right: 0;
-}
-
-.fashion-mouth {
-  left: 50%;
-  bottom: 40px;
-  width: 34px;
-  height: 14px;
-  transform: translateX(-50%);
-  border-bottom: 3px solid #d06d82;
-  border-radius: 0 0 20px 20px;
-}
-
-.fashion-neck {
-  position: absolute;
-  left: 50%;
-  top: 192px;
-  width: 34px;
-  height: 38px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #ffd5c0, #f7b89c);
-  z-index: 2;
-}
-
-.fashion-torso {
-  position: absolute;
-  left: 50%;
-  top: 220px;
-  width: 162px;
-  height: 210px;
-  transform: translateX(-50%);
-  border-radius: 46px 46px 34px 34px;
-  background: linear-gradient(180deg, #ffd9c6, #f7b89c);
-}
-
-.fashion-torso::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -18px;
-  width: 186px;
-  height: 78px;
-  transform: translateX(-50%);
-  border-radius: 46% 46% 38% 38%;
-  background: linear-gradient(180deg, #f6c3ab, #efb093);
-}
-
-.fashion-arms::before,
-.fashion-arms::after,
-.fashion-legs::before,
-.fashion-legs::after {
-  content: '';
-  position: absolute;
-  background: linear-gradient(180deg, #ffd9c6, #f7b89c);
-}
-
-.fashion-arms::before,
-.fashion-arms::after {
-  top: 248px;
-  width: 32px;
-  height: 196px;
-  border-radius: 24px;
-}
-
-.fashion-arms::before {
-  left: 62px;
-  transform: rotate(8deg);
-}
-
-.fashion-arms::after {
-  right: 62px;
-  transform: rotate(-8deg);
-}
-
-.fashion-legs::before,
-.fashion-legs::after {
-  top: 428px;
-  width: 40px;
-  height: 172px;
-  border-radius: 24px;
-}
-
-.fashion-legs::before {
-  left: 120px;
-}
-
-.fashion-legs::after {
-  right: 120px;
+.fashion-doll.has-outfit .fashion-robe,
+.fashion-doll:not(.has-outfit) .fashion-shorts,
+.fashion-doll.has-bottom .fashion-shorts,
+.fashion-doll:not(.has-slippers) #fashionSpaSlippers {
+  visibility: hidden;
 }
 
 .fashion-layer {
@@ -990,8 +752,8 @@ button {
 .fashion-dress {
   left: 50%;
   top: 222px;
-  width: 186px;
-  height: 294px;
+  width: 166px;
+  height: 181px;
   transform: translateX(-50%);
   border-radius: 40px 40px 72px 72px;
   background: linear-gradient(180deg, var(--piece-accent), var(--piece) 32%, var(--piece) 100%);
@@ -1013,9 +775,9 @@ button {
 .fashion-shirt,
 .fashion-sweater {
   left: 50%;
-  top: 216px;
-  width: 216px;
-  height: 196px;
+  top: 218px;
+  width: 195px;
+  height: 129px;
   transform: translateX(-50%);
   border-radius: 38px 38px 34px 34px;
   clip-path: polygon(6% 16%, 18% 3%, 82% 3%, 94% 16%, 98% 36%, 92% 100%, 8% 100%, 2% 36%);
@@ -1050,14 +812,14 @@ button {
   transform: translateX(-50%);
   white-space: pre;
   text-align: center;
-  line-height: 1.15;
-  font-size: 1.5rem;
+  line-height: 1.03;
+  font-size: 1.08rem;
 }
 
 .fashion-shirt[data-option-id='ellie-sanrio']::after {
   content: 'HELLO KITTY\AAND FRIENDS';
   left: 50%;
-  bottom: 18px;
+  bottom: 9px;
   transform: translateX(-50%);
   white-space: pre;
   text-align: center;
@@ -1068,8 +830,8 @@ button {
 }
 
 .fashion-shirt[data-option-id='ellie-lavender'] {
-  top: 214px;
-  height: 214px;
+  top: 218px;
+  height: 143px;
   background:
     linear-gradient(180deg, #ede2ff 0%, #cdb5f2 58%, #cdb5f2 58%, #f2e7ff 100%);
 }
@@ -1103,21 +865,22 @@ button {
 
 .fashion-pants {
   left: 50%;
-  top: 392px;
-  width: 122px;
-  height: 206px;
+  top: 335px;
+  width: 155px;
+  height: 126px;
   transform: translateX(-50%);
   background:
     linear-gradient(90deg, transparent 47%, rgba(255, 255, 255, 0.22) 47% 53%, transparent 53%),
     linear-gradient(180deg, var(--piece-accent), var(--piece) 30%, var(--piece) 100%);
-  clip-path: polygon(18% 0%, 82% 0%, 88% 10%, 89% 34%, 78% 100%, 55% 100%, 50% 42%, 45% 100%, 22% 100%, 11% 34%, 12% 10%);
+  clip-path: polygon(18% 0%, 82% 0%, 96% 13%, 100% 30%, 98% 100%, 70% 100%, 69% 61%, 62% 53%, 50% 50%, 38% 53%, 31% 61%, 30% 100%, 2% 100%, 0% 30%, 4% 13%);
+  z-index: 4;
 }
 
 .fashion-shoes {
   left: 50%;
-  bottom: 4px;
-  width: 180px;
-  height: 42px;
+  top: 448px;
+  width: 190px;
+  height: 35px;
   transform: translateX(-50%);
 }
 
@@ -1133,16 +896,17 @@ button {
 }
 
 .fashion-shoes::before {
-  left: 18px;
+  left: 3px;
 }
 
 .fashion-shoes::after {
-  right: 18px;
+  right: 3px;
 }
 
 .fashion-bag {
-  right: 34px;
-  top: 336px;
+  right: 27px;
+  top: 347px;
+  z-index: 7;
   width: 76px;
   height: 84px;
   display: grid;
@@ -1182,7 +946,7 @@ button {
   }
 
   .closet-stage {
-    min-height: 790px;
+    min-height: 670px;
   }
 
   .doll,
@@ -1227,7 +991,7 @@ button {
   }
 
   .makeup-face {
-    width: min(100%, 300px, 42svh);
+    width: min(100%, 360px, 46svh);
   }
 }
 

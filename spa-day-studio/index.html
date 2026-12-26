@@ -10,6 +10,152 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
+    <svg class="character-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="character-skin" cx="46%" cy="30%" r="76%">
+          <stop stop-color="#ffe7cf"/><stop offset=".65" stop-color="#ffd1b6"/><stop offset="1" stop-color="#efa38f"/>
+        </radialGradient>
+        <linearGradient id="character-neck" x2="0" y2="1">
+          <stop stop-color="#d8897a"/><stop offset=".76" stop-color="#ffc7a9"/>
+        </linearGradient>
+        <radialGradient id="character-ear" cx="58%" cy="37%" r="73%">
+          <stop stop-color="#e9a08c"/><stop offset="1" stop-color="#f5bea1"/>
+        </radialGradient>
+        <radialGradient id="character-blush">
+          <stop offset=".12" stop-color="#ed8c9b" stop-opacity=".58"/>
+          <stop offset=".58" stop-color="#ef9aa1" stop-opacity=".31"/>
+          <stop offset="1" stop-color="#f2a7aa" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="character-hair" x1=".2" y1="0" x2=".68" y2="1">
+          <stop stop-color="#89504c"/><stop offset=".48" stop-color="#653c43"/><stop offset="1" stop-color="#45283a"/>
+        </linearGradient>
+        <linearGradient id="character-fringe" x1=".16" y1="0" x2=".6" y2="1">
+          <stop stop-color="#af7362"/><stop offset=".43" stop-color="#895348"/><stop offset="1" stop-color="#593543"/>
+        </linearGradient>
+        <linearGradient id="character-robe-fill" x1=".2" y1="0" x2=".78" y2="1">
+          <stop stop-color="#e5dcff"/><stop offset=".57" stop-color="#c5baf2"/><stop offset="1" stop-color="#a394dc"/>
+        </linearGradient>
+        <linearGradient id="character-collar" x1=".18" y1=".08" x2=".92" y2="1">
+          <stop stop-color="#fff4fc"/><stop offset="1" stop-color="#d6c8f5"/>
+        </linearGradient>
+        <linearGradient id="character-slipper-fill" x2="0" y2="1">
+          <stop stop-color="#fff1f7"/><stop offset=".66" stop-color="#f6c4de"/><stop offset="1" stop-color="#e3a1c7"/>
+        </linearGradient>
+        <radialGradient id="character-iris" cx="40%" cy="68%" r="72%">
+          <stop stop-color="#aa7160"/><stop offset="1" stop-color="#4b303e"/>
+        </radialGradient>
+        <path id="character-hair-cap" d="M56 143C44 128 42 102 48 78 56 44 85 21 119 20 142 9 179 8 203 19 243 18 274 50 275 93 279 115 268 136 260 150L239 170H79Z" fill="url(#character-hair)"/>
+        <g id="character-hair-back">
+          <path d="M55 86C68 47 102 38 159 42 231 34 267 57 269 105 267 145 286 178 278 211 275 231 255 233 252 250 231 264 210 244 204 230H118C103 257 76 263 57 245 55 234 40 229 39 210 27 174 52 135 55 86Z" fill="url(#character-hair)"/>
+          <path d="M51 218C41 190 54 169 62 149M268 218C277 194 264 174 260 154" fill="none" stroke="#d29988" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+          <use href="#character-hair-cap"/>
+        </g>
+        <g id="character-head">
+          <path d="M135 218H185L185 243Q187 255 198 263L160 286 122 263Q135 255 135 241Z" fill="url(#character-neck)"/>
+          <g fill="url(#character-skin)">
+            <path id="character-left-ear" d="M66 135C45 123 34 139 41 158 45 171 55 178 69 176L76 158Z"/>
+            <use href="#character-left-ear" transform="translate(320 0) scale(-1 1)"/>
+          </g>
+          <g fill="url(#character-ear)">
+            <path id="character-ear-shadow" d="M62 145C52 137 46 146 49 155 52 162 57 166 64 165 57 160 56 154 62 145Z"/>
+            <use href="#character-ear-shadow" transform="translate(320 0) scale(-1 1)"/>
+          </g>
+          <path d="M60 136C59 86 93 55 153 54 218 51 259 81 260 132 261 188 222 229 180 241 168 245 152 245 140 242 99 231 62 193 60 136Z" fill="url(#character-skin)"/>
+          <g fill="url(#character-blush)">
+            <ellipse cx="97" cy="182" rx="30" ry="20"/>
+            <ellipse cx="223" cy="182" rx="30" ry="20"/>
+          </g>
+          <path d="M152 171Q159 179 168 171" fill="none" stroke="#bf7368" stroke-opacity=".65" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M155 167Q158 164 161 166" fill="none" stroke="#fff0da" stroke-width="2.4" stroke-linecap="round"/>
+          <g fill="#b57b69" opacity=".34">
+            <circle cx="95" cy="172" r="1.5"/><circle cx="103" cy="176" r="1.2"/><circle cx="88" cy="177" r="1.1"/>
+            <circle cx="225" cy="172" r="1.5"/><circle cx="217" cy="176" r="1.2"/><circle cx="232" cy="177" r="1.1"/>
+          </g>
+        </g>
+        <path id="character-brows" d="M88 126Q105 117 124 123M196 123Q215 117 232 126" fill="none" stroke="#794843" stroke-width="3.8" stroke-linecap="round"/>
+        <g id="character-eye">
+          <path d="M85 151Q104 133 132 150 119 169 98 163 90 160 85 151Z" fill="#fff7ef"/>
+          <ellipse cx="109" cy="151" rx="12" ry="13" fill="url(#character-iris)"/>
+          <ellipse cx="109" cy="149" rx="6.4" ry="8.3" fill="#422d39"/>
+          <circle cx="105" cy="145" r="3.4" fill="#fffafa"/>
+          <circle cx="114" cy="155" r="1.5" fill="#ffe5d0"/>
+          <path d="M83 143Q85 149 90 149M85 151Q104 133 132 150" fill="none" stroke="#603342" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+        <g id="character-eyes">
+          <g class="character-blink">
+            <use href="#character-eye"/>
+            <use href="#character-eye" transform="translate(320 0) scale(-1 1)"/>
+          </g>
+        </g>
+        <g id="character-smile">
+          <path d="M142 199Q159 205 178 198 174 214 160 214 148 213 142 199Z" fill="#a85564"/>
+          <path d="M148 206Q159 202 171 206 167 212 160 212 153 212 148 206Z" fill="#f393a1"/>
+          <path d="M141 199Q159 204 179 198" fill="none" stroke="#a85564" stroke-width="2.3" stroke-linecap="round"/>
+        </g>
+        <g id="character-bangs">
+          <path d="M51 122C39 94 52 50 87 36 98 25 119 21 133 23 150 13 169 14 189 21 224 18 251 37 264 65 274 86 271 111 261 132 252 120 250 102 245 93 228 111 190 107 170 91 158 82 152 75 149 67 132 94 99 111 65 109L60 134Z" fill="url(#character-fringe)"/>
+          <path d="M57 103Q60 58 103 44 118 39 132 41M86 91Q117 84 136 61M165 42Q210 31 241 64M173 64Q205 91 239 83" fill="none" stroke="#f2b7a0" stroke-opacity=".54" stroke-width="3.7" stroke-linecap="round"/>
+          <path d="M59 84Q78 52 105 49M200 34Q219 37 235 48" fill="none" stroke="#ffdac0" stroke-opacity=".36" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M64 101Q68 117 60 134M246 91Q251 102 260 109" fill="none" stroke="#513040" stroke-opacity=".46" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g id="character-robe">
+          <path d="M37 340C39 292 63 259 109 254L130 248 160 274 190 248 212 254C258 259 281 292 283 340Z" fill="url(#character-robe-fill)"/>
+          <path d="M131 257Q160 270 189 257L178 279 160 293 142 279Z" fill="#f9bc9f"/>
+          <path d="M124 248Q144 269 172 288L161 312Q129 285 109 255Z" fill="url(#character-collar)"/>
+          <path d="M194 248L210 255Q191 285 161 312L149 298Q180 271 194 248Z" fill="url(#character-collar)"/>
+          <path d="M75 296Q66 316 67 340M244 296Q254 315 253 340" fill="none" stroke="#927dca" stroke-opacity=".46" stroke-width="2.7" stroke-linecap="round"/>
+          <path d="M202 310H228L225 326Q216 332 206 327Z" fill="#e4d8fa" opacity=".8"/>
+          <path d="M217 317l1.4 3 3.3.4-2.4 2.2.6 3.2-2.9-1.5-2.9 1.5.6-3.2-2.4-2.2 3.3-.4Z" fill="#fbf2ff"/>
+        </g>
+        <g id="character-stool">
+          <ellipse cx="165" cy="484" rx="124" ry="12" fill="#946154" opacity=".14"/>
+          <path d="M76 387H95L87 471Q82 480 68 474ZM235 387H254L262 474Q248 480 243 471Z" fill="#bc8a81"/>
+          <rect x="49" y="371" width="232" height="28" rx="14" fill="#aa776f"/>
+          <rect x="45" y="365" width="240" height="26" rx="13" fill="#e8b4b0"/>
+          <path d="M65 375H265" stroke="#f8d7cc" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+        </g>
+        <g id="character-seated-legs">
+          <path id="character-left-leg" d="M154 343C137 334 115 344 102 358 87 373 91 400 91 433L89 454Q72 461 79 472 86 482 109 479 131 478 133 460L135 415Q136 401 151 394L162 379Z" fill="url(#character-skin)"/>
+          <use href="#character-left-leg" transform="translate(330 0) scale(-1 1)"/>
+          <path d="M101 392Q112 383 125 391M205 391Q218 383 229 392" fill="none" stroke="#da927d" stroke-width="2.4" stroke-linecap="round" opacity=".48"/>
+        </g>
+        <g id="character-seated-arms">
+          <path id="character-left-arm" d="M120 234C88 236 75 255 72 281L64 338Q63 354 74 367L98 368 102 344 105 310 126 285Z" fill="url(#character-skin)"/>
+          <use href="#character-left-arm" transform="translate(330 0) scale(-1 1)"/>
+        </g>
+        <g id="character-spa-shorts">
+          <path d="M116 327H214Q228 347 233 373 218 387 178 390L165 373 152 390Q112 387 97 373 102 347 116 327Z" fill="url(#character-robe-fill)"/>
+          <path d="M104 367Q123 379 151 381M179 381Q207 379 226 367" fill="none" stroke="#f4e9ff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="character-seated-robe">
+          <path d="M132 220Q163 234 197 220C233 220 254 250 258 281L269 343Q252 360 225 351L219 322 230 370Q208 389 171 383L163 372 156 383Q120 386 100 371L111 322 105 351Q80 360 61 343L72 281C76 250 98 222 132 220Z" fill="url(#character-robe-fill)"/>
+          <path d="M134 223Q165 235 196 223L176 255 164 270 145 253Z" fill="#f7b99e"/>
+          <path d="M131 219Q144 239 179 265L166 284Q136 265 115 227Z" fill="url(#character-collar)"/>
+          <path d="M197 219 214 226Q190 267 165 286L151 273Q182 245 197 219Z" fill="url(#character-collar)"/>
+          <path d="M68 331Q85 342 108 334L105 351Q81 360 61 343ZM262 331Q243 342 222 334L225 351Q249 360 269 343Z" fill="url(#character-collar)"/>
+          <path d="M109 318Q164 331 221 318L223 333Q164 345 105 333Z" fill="#9f8fd4"/>
+          <path d="M160 328Q145 313 137 318 125 324 137 332 145 335 157 334M168 329Q186 312 193 321 201 330 185 334L170 334M162 334Q145 346 142 359L154 361Q158 347 165 337 173 346 177 356L189 352Q178 337 170 333" fill="url(#character-collar)" stroke="#ad99d9" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="156" y="324" width="18" height="14" rx="6" fill="#e6dafa"/>
+          <path d="M100 277Q93 300 94 320M230 277Q237 300 236 320" fill="none" stroke="#9a85ce" stroke-width="2.7" stroke-linecap="round" opacity=".55"/>
+        </g>
+        <g id="character-resting-hands">
+          <g id="character-left-hand">
+            <path d="M69 352Q77 344 88 349L101 355 111 355Q117 357 115 361 114 366 107 368L112 374Q115 381 108 385 105 388 100 386 96 392 90 389 86 392 80 388 70 383 65 369 63 360 69 352Z" fill="url(#character-skin)"/>
+            <path d="M98 361Q96 366 102 370M85 378l5 7m3-10 6 8" fill="none" stroke="#cc8a79" stroke-width="1.7" stroke-linecap="round" opacity=".66"/>
+          </g>
+          <use href="#character-left-hand" transform="translate(330 0) scale(-1 1)"/>
+        </g>
+        <g id="character-slippers">
+          <g id="character-left-slipper">
+            <path d="M80 448Q101 436 129 445L136 468Q133 482 108 486 79 488 70 474 68 464 80 448Z" fill="#ba80a4"/>
+            <path d="M75 452Q80 442 90 442 94 436 101 440 108 435 115 441 123 438 128 444 137 447 137 457 142 464 133 469 129 476 121 474 115 480 106 476 99 481 93 477 83 480 77 473 67 472 69 463 67 456 75 452Z" fill="url(#character-slipper-fill)"/>
+            <path d="M83 453l4-2m6-4 4-1m11 1 4 1m11 3 3 2m-42 15 4 2m26-2 5-1" stroke="#fff5fb" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M105 468Q93 460 99 455 103 452 107 456 112 452 116 456 120 461 105 468Z" fill="#c97eaa"/>
+          </g>
+          <use href="#character-left-slipper" transform="translate(330 0) scale(-1 1)"/>
+        </g>
+      </defs>
+    </svg>
     <div class="page-shell">
       <header class="topbar">
         <div class="brand">Spa Day Studio</div>
@@ -186,18 +332,16 @@
 
             <div class="doll-stage">
               <div class="mirror"></div>
-              <div class="doll">
-                <div class="hair-shell">
-                  <div id="hairSections" class="hair-sections"></div>
-                </div>
-                <div class="head">
-                  <div class="face">
-                    <div class="eyes"></div>
-                    <div class="mouth"></div>
-                  </div>
-                </div>
-                <div class="body"></div>
-              </div>
+              <svg class="doll" viewBox="0 0 320 360" role="group" aria-label="Hair salon character">
+                <use href="#character-hair-cap"/>
+                <g id="hairSections"></g>
+                <use href="#character-robe"/>
+                <use href="#character-head"/>
+                <use href="#character-brows"/>
+                <use href="#character-eyes"/>
+                <use href="#character-smile"/>
+                <g id="hairBangs"></g>
+              </svg>
             </div>
           </div>
 
@@ -213,18 +357,26 @@
               <div class="closet-rail right"></div>
               <div class="closet-hangers left"></div>
               <div class="closet-hangers right"></div>
-              <div class="closet-bench"></div>
-              <div class="fashion-doll">
-                <div class="fashion-head">
-                  <div class="fashion-face">
-                    <div class="fashion-eyes"></div>
-                    <div class="fashion-mouth"></div>
-                  </div>
-                </div>
-                <div class="fashion-neck"></div>
-                <div class="fashion-torso"></div>
-                <div class="fashion-arms"></div>
-                <div class="fashion-legs"></div>
+              <div id="fashionDoll" class="fashion-doll" role="img" aria-label="Seated fashion character">
+                <svg class="fashion-character" viewBox="0 0 330 520" aria-hidden="true">
+                  <use href="#character-stool"/>
+                  <use href="#character-seated-legs"/>
+                  <use href="#character-seated-arms"/>
+                  <use href="#character-spa-shorts" class="fashion-shorts"/>
+                  <use href="#character-seated-robe" class="fashion-robe"/>
+                  <g transform="translate(27 9) scale(.8625)">
+                    <use href="#character-hair-back"/>
+                    <use href="#character-head"/>
+                    <use href="#character-brows"/>
+                    <use href="#character-eyes"/>
+                    <use href="#character-smile"/>
+                    <use href="#character-bangs"/>
+                  </g>
+                  <use id="fashionSpaSlippers" href="#character-slippers"/>
+                </svg>
+                <svg class="fashion-hands" viewBox="0 0 330 520" aria-hidden="true">
+                  <use href="#character-resting-hands"/>
+                </svg>
 
                 <div id="fashionDressLayer" class="fashion-layer fashion-dress hidden"></div>
                 <div id="fashionShirtLayer" class="fashion-layer fashion-shirt hidden"></div>
@@ -238,23 +390,31 @@
 
           <div id="makeupStudio" class="makeup-studio" hidden>
             <div class="makeup-face" role="group" aria-label="Makeup model">
-              <span class="makeup-nose" aria-hidden="true"></span>
+              <svg class="makeup-character" viewBox="0 0 320 340" aria-hidden="true">
+                <use href="#character-hair-back"/>
+                <use href="#character-robe"/>
+                <use href="#character-head"/>
+                <use href="#character-brows"/>
+                <use href="#character-bangs"/>
+              </svg>
               <button class="makeup-target makeup-eye left" type="button" data-area="eye" aria-label="Left eye">
                 <span class="makeup-eye-features" aria-hidden="true">
-                  <span class="makeup-brow"></span>
                   <span class="makeup-layer eyeshadow" data-product="eyeshadow"></span>
-                  <canvas class="makeup-eye-white" width="320" height="250"></canvas>
-                  <span class="makeup-layer mascara" data-product="mascara"></span>
-                  <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                  <span class="makeup-eye-blink">
+                    <canvas class="makeup-eye-white" width="320" height="250"></canvas>
+                    <span class="makeup-layer mascara" data-product="mascara"></span>
+                    <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                  </span>
                 </span>
               </button>
               <button class="makeup-target makeup-eye right" type="button" data-area="eye" aria-label="Right eye">
                 <span class="makeup-eye-features" aria-hidden="true">
-                  <span class="makeup-brow"></span>
                   <span class="makeup-layer eyeshadow" data-product="eyeshadow"></span>
-                  <canvas class="makeup-eye-white" width="320" height="250"></canvas>
-                  <span class="makeup-layer mascara" data-product="mascara"></span>
-                  <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                  <span class="makeup-eye-blink">
+                    <canvas class="makeup-eye-white" width="320" height="250"></canvas>
+                    <span class="makeup-layer mascara" data-product="mascara"></span>
+                    <span class="makeup-layer eyeliner" data-product="eyeliner"></span>
+                  </span>
                 </span>
               </button>
               <button class="makeup-target makeup-cheek left" type="button" data-area="cheek" aria-label="Left cheek">
